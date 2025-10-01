@@ -27,7 +27,7 @@ const AlunoController = {
           {
             model: Usuario,
             attributes: { exclude: ["createdAt", "updatedAt"] },
-            include: [Endereco]
+            include: [Endereco],
           },
           {
             model: Turma,
@@ -63,9 +63,9 @@ const AlunoController = {
   },
 
   async update(req, res) {
-    const { id } = req.params;
+    const usuarioId = req.params.id;
     try {
-      const aluno = await Aluno.findByPk(id);
+      const aluno = await Aluno.findOne({ where: { usuarioId } });
       aluno.update(req.body);
       return res.json({
         mensagem: "Aluno atualizado com sucesso",

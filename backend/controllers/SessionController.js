@@ -13,8 +13,8 @@ module.exports = async (req, res) => {
 
   if (await user.checkpassword(password)) {
     const token = jwt.sign(user.id, authConfig.secret);
-    const { id , nome } = user;
-    res.json({ user: { nome, email, id }, token });
+    const { id, nome, foto } = user;
+    res.json({ user: { foto, nome, email, id }, token });
   }
   res.json({ msg: "senha ou usuário inválidos" });
 };

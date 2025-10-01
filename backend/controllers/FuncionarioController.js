@@ -59,9 +59,12 @@ const FuncionarioController = {
   },
 
   async update(req, res) {
-    const { id } = req.params;
+    const { id: usuarioId } = req.params;
+
     try {
-      const usuario = await Funcionario.findByPk(id);
+      const usuario = await Funcionario.findOne({
+        where: { usuarioId: usuarioId },
+      });
       usuario.update(req.body);
       return res.json({
         mensagem: "Funcionário atualizado com sucesso",
